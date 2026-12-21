@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "facing=north,frames=0,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive"
+    },
+    "facing=east,frames=0,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive",
+      "y": 90
+    },
+    "facing=south,frames=0,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive",
+      "y": 180
+    },
+    "facing=west,frames=0,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive",
+      "y": 270
+    },
+    "facing=north,frames=0,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_0"
+    },
+    "facing=east,frames=0,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_0",
+      "y": 90
+    },
+    "facing=south,frames=0,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_0",
+      "y": 180
+    },
+    "facing=west,frames=0,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_0",
+      "y": 270
+    },
+    "facing=north,frames=0,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_0"
+    },
+    "facing=east,frames=0,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_0",
+      "y": 90
+    },
+    "facing=south,frames=0,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_0",
+      "y": 180
+    },
+    "facing=west,frames=0,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_0",
+      "y": 270
+    },
+    "facing=north,frames=0,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_0"
+    },
+    "facing=east,frames=0,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_0",
+      "y": 90
+    },
+    "facing=south,frames=0,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_0",
+      "y": 180
+    },
+    "facing=west,frames=0,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_0",
+      "y": 270
+    },
+    "facing=north,frames=0,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_0"
+    },
+    "facing=east,frames=0,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_0",
+      "y": 90
+    },
+    "facing=south,frames=0,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_0",
+      "y": 180
+    },
+    "facing=west,frames=0,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_0",
+      "y": 270
+    },
+    "facing=north,frames=0,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_0"
+    },
+    "facing=east,frames=0,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_0",
+      "y": 90
+    },
+    "facing=south,frames=0,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_0",
+      "y": 180
+    },
+    "facing=west,frames=0,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_0",
+      "y": 270
+    },
+    "facing=north,frames=1,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_1"
+    },
+    "facing=east,frames=1,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_1",
+      "y": 90
+    },
+    "facing=south,frames=1,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_1",
+      "y": 180
+    },
+    "facing=west,frames=1,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_1",
+      "y": 270
+    },
+    "facing=north,frames=1,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_1"
+    },
+    "facing=east,frames=1,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_1",
+      "y": 90
+    },
+    "facing=south,frames=1,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_1",
+      "y": 180
+    },
+    "facing=west,frames=1,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_1",
+      "y": 270
+    },
+    "facing=north,frames=1,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_1"
+    },
+    "facing=east,frames=1,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_1",
+      "y": 90
+    },
+    "facing=south,frames=1,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_1",
+      "y": 180
+    },
+    "facing=west,frames=1,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_1",
+      "y": 270
+    },
+    "facing=north,frames=1,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_1"
+    },
+    "facing=east,frames=1,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_1",
+      "y": 90
+    },
+    "facing=south,frames=1,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_1",
+      "y": 180
+    },
+    "facing=west,frames=1,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_1",
+      "y": 270
+    },
+    "facing=north,frames=1,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_1"
+    },
+    "facing=east,frames=1,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_1",
+      "y": 90
+    },
+    "facing=south,frames=1,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_1",
+      "y": 180
+    },
+    "facing=west,frames=1,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_1",
+      "y": 270
+    },
+    "facing=north,frames=1,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_1"
+    },
+    "facing=east,frames=1,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_1",
+      "y": 90
+    },
+    "facing=south,frames=1,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_1",
+      "y": 180
+    },
+    "facing=west,frames=1,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_1",
+      "y": 270
+    },
+    "facing=north,frames=2,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_2"
+    },
+    "facing=east,frames=2,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_2",
+      "y": 90
+    },
+    "facing=south,frames=2,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_2",
+      "y": 180
+    },
+    "facing=west,frames=2,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_2",
+      "y": 270
+    },
+    "facing=north,frames=2,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_2"
+    },
+    "facing=east,frames=2,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_2",
+      "y": 90
+    },
+    "facing=south,frames=2,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_2",
+      "y": 180
+    },
+    "facing=west,frames=2,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_2",
+      "y": 270
+    },
+    "facing=north,frames=2,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_2"
+    },
+    "facing=east,frames=2,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_2",
+      "y": 90
+    },
+    "facing=south,frames=2,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_2",
+      "y": 180
+    },
+    "facing=west,frames=2,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_2",
+      "y": 270
+    },
+    "facing=north,frames=2,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_2"
+    },
+    "facing=east,frames=2,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_2",
+      "y": 90
+    },
+    "facing=south,frames=2,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_2",
+      "y": 180
+    },
+    "facing=west,frames=2,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_2",
+      "y": 270
+    },
+    "facing=north,frames=2,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_2"
+    },
+    "facing=east,frames=2,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_2",
+      "y": 90
+    },
+    "facing=south,frames=2,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_2",
+      "y": 180
+    },
+    "facing=west,frames=2,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_2",
+      "y": 270
+    },
+    "facing=north,frames=2,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_2"
+    },
+    "facing=east,frames=2,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_2",
+      "y": 90
+    },
+    "facing=south,frames=2,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_2",
+      "y": 180
+    },
+    "facing=west,frames=2,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_2",
+      "y": 270
+    },
+    "facing=north,frames=3,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_3"
+    },
+    "facing=east,frames=3,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_3",
+      "y": 90
+    },
+    "facing=south,frames=3,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_3",
+      "y": 180
+    },
+    "facing=west,frames=3,honey_level=0,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_0_3",
+      "y": 270
+    },
+    "facing=north,frames=3,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_3"
+    },
+    "facing=east,frames=3,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_3",
+      "y": 90
+    },
+    "facing=south,frames=3,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_3",
+      "y": 180
+    },
+    "facing=west,frames=3,honey_level=1,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_1_3",
+      "y": 270
+    },
+    "facing=north,frames=3,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_3"
+    },
+    "facing=east,frames=3,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_3",
+      "y": 90
+    },
+    "facing=south,frames=3,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_3",
+      "y": 180
+    },
+    "facing=west,frames=3,honey_level=2,ventilated=false": {
+      "model": "createapiculture:block/mechanical_beehive/off_2_3",
+      "y": 270
+    },
+    "facing=north,frames=3,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_3"
+    },
+    "facing=east,frames=3,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_3",
+      "y": 90
+    },
+    "facing=south,frames=3,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_3",
+      "y": 180
+    },
+    "facing=west,frames=3,honey_level=0,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_0_3",
+      "y": 270
+    },
+    "facing=north,frames=3,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_3"
+    },
+    "facing=east,frames=3,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_3",
+      "y": 90
+    },
+    "facing=south,frames=3,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_3",
+      "y": 180
+    },
+    "facing=west,frames=3,honey_level=1,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_1_3",
+      "y": 270
+    },
+    "facing=north,frames=3,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_3"
+    },
+    "facing=east,frames=3,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_3",
+      "y": 90
+    },
+    "facing=south,frames=3,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_3",
+      "y": 180
+    },
+    "facing=west,frames=3,honey_level=2,ventilated=true": {
+      "model": "createapiculture:block/mechanical_beehive/on_2_3",
+      "y": 270
+    }
+  }
+}
