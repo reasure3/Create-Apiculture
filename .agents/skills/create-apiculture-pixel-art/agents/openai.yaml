@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create: Apiculture 픽셀 아트"
+  short_description: "바닐라와 Create 재질에 맞춘 양봉 모드의 16×16 도안 제작과 검수"
+  default_prompt: "$create-apiculture-pixel-art 스킬로 기계식 벌통의 정면 시안을 검수해 줘. 승인된 목재와 금속 띠가 유지되고 통풍과 꿀 수위가 각각 읽히는지 봐 줘."
