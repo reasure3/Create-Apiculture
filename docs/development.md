@@ -2,26 +2,13 @@
 
 ## Project Overview
 
-- This repository contains **Create: Apiculture**, a NeoForge mod for Minecraft 1.21.1.
-- The mod is written primarily in Kotlin and targets Java 21.
 - The mod ID is `createapiculture`, and the base package is `io.github.reasure3.createapiculture`.
-- The project integrates with Create, Ponder, Flywheel, Registrate, Kotlin for Forge, JEI, and Jade.
 - `gradle.properties` is the source of truth for the Minecraft, NeoForge, dependency, and mod versions.
-- The Gradle build scripts use the Kotlin DSL: `build.gradle.kts` and `settings.gradle.kts`.
-
-## Build Requirements
-
-- JDK 21 is required.
-- Always use the Gradle Wrapper.
-- Keep machine-specific Java paths and environment configuration outside the repository.
-- GitHub Actions configures Temurin JDK 21 independently of local developer settings.
 
 ## Gradle
 
-- Always use the Gradle Wrapper from the repository root.
-- Do not require or invoke a separately installed system Gradle.
+- Always use the Gradle Wrapper from the repository root instead of a system-installed Gradle.
 - Prefer Gradle tasks over calling `java`, `javac`, or Kotlin compiler executables directly.
-- The wrapper version is defined in `gradle/wrapper/gradle-wrapper.properties`.
 
 Common commands:
 
