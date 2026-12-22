@@ -1,0 +1,7 @@
+# Project art workflow
+
+- For block and item artwork, read [the project art reference](References/README.md) first when available. It records the current shapes, material IDs and visual checks. Use the [gameplay design notes](../docs/apiculture-design.ko.md) for behavior when available. Preserve the first draft's geometry during texture revisions.
+- Use the repository [`$create-apiculture-pixel-art` skill](../.agents/skills/create-apiculture-pixel-art/SKILL.md) for art direction, texture production and review. Keep reusable techniques and checks in the skill, asset decisions in the art reference and version-specific feedback with the draft.
+- For art production, the main agent coordinates the three project roles in `.codex/agents/`. Give `art-director` the user's scope and references, pass its brief to `illustrator`, then give `reviewer` the brief and actual draft files for independent inspection. Return the review and previews to `art-director` for a decision. Use only the relevant role for a standalone brief or review.
+- Keep one writer per [draft](Drafts/README.md). Send concrete corrections to the illustrator and recheck the changed version. If roles are unavailable, follow the same instructions locally and disclose any missing independent review.
+- The main agent records decisions and copies accepted final work to [Approved](Approved/README.md). Update Designs only when publishing a selected design is requested. Respect draft-only requests. Keep art exploration separate from mod source, generated resources and publication.
