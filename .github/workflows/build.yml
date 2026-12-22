@@ -4,8 +4,19 @@ on:
   workflow_dispatch:
   push:
     branches: ['main', 'develop']
+    paths: &build-paths
+      - 'src/**'
+      - 'build.gradle*'
+      - 'settings.gradle*'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/build.yml'
+      - '!**/*.md'
   pull_request:
     branches: ['main', 'develop']
+    paths: *build-paths
 
 permissions:
   contents: read
