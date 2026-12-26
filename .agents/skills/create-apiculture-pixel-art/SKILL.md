@@ -1,6 +1,6 @@
 ---
 name: create-apiculture-pixel-art
-description: "Create: Apiculture 전용 Minecraft 픽셀 아트 스킬. 양봉 블록·아이템의 도안 제작, 수정, 아트 디렉션과 독립 검수에 사용한다. 바닐라식 16×16 실루엣과 명암, Create 케이싱·배관·기계 부품, UV와 재질, 상태 표시와 애니메이션을 다룬다. 일반 모드 구현에는 적용하지 않는다."
+description: "Create: Apiculture 전용 Minecraft 픽셀 아트 스킬. 양봉 블록·아이템의 도안 제작, 수정, 아트 디렉션과 검수에 사용한다. 바닐라식 16×16 실루엣과 명암, Create 케이싱·배관·기계 부품, UV와 재질, 상태 표시와 애니메이션을 다룬다. 일반 모드 구현에는 적용하지 않는다."
 ---
 
 # Create: Apiculture 픽셀 아트
@@ -36,18 +36,17 @@ description: "Create: Apiculture 전용 Minecraft 픽셀 아트 스킬. 양봉 �
 3. **재질**은 2–5픽셀 덩어리의 방향과 대비로 구별한다. 한 점 반사광은 역할이 분명할 때만 쓴다. 직접 그린 부분과 합성 결과의 색 수를 따로 본다.
 4. **상태**는 공통 바탕에서 한 변수씩 바꾼다. 1배와 최근접 8배 이상, 흑백과 실제 배치에서 확인한다. 판정 전 두 검수 문서를 적용한다.
 
-## 역할과 산출물
+## 시안 제작과 검수
 
-[프로젝트 절차](../../../AGENTS.md)에 따라 메인이 제작을 조율한다. 단독 지시서나 검수는 해당 역할만 수행한다.
+[아트 작업 절차](../../../art/AGENTS.md)에 따라 유지할 형태, 바꿀 좌표, 부위별 대조 기준과 비교 장면을 정한다. 검수만 요청받으면 기존 파일을 변경하지 않고 결과를 보고한다.
 
-- `art-director`는 유지할 형태, 부위별 대조 기준, 바꿀 좌표와 비교 장면을 지정한다.
-- `illustrator`는 [새 시안](../../../art/Drafts/README.md) 한 버전만 담당한다. 도안 또는 재질 명세, 색 출처, 미리보기를 전달한다.
-- `reviewer`는 실제 파일과 비교 기준을 읽기 전용으로 대조한다. 디렉터가 검수 결과와 미리보기를 보고 판정한다.
-- 메인이 시안의 `review.md`에 결과를 남긴다. 시안 요청은 여기서 끝낸다. 최종본 요청에서 검수와 채택을 마친 버전만 [Approved](../../../art/Approved/README.md)에 복사한다. 게임 반영은 별도 작업이다.
+1. [새 시안](../../../art/Drafts/README.md)에 도안 또는 모델과 재질 명세, 색상 출처와 상태별 미리보기를 남긴다.
+2. 실제 파일과 미리보기를 기준 자료와 대조한다. 수정한 부분은 다시 검사하고 결과와 미확인 항목을 시안의 `review.md`에 기록한다.
+3. 시안만 요청받으면 여기서 마친다. 최종본을 요청받으면 검수를 통과한 시안 중 채택한 버전만 [Approved](../../../art/Approved/README.md)에 복사한다. 게임 반영은 별도 작업이다.
 
 ## 로컬 도구
 
-저장소 루트의 PowerShell에서 Python 3.10 이상과 Pillow를 사용한다. `python`이 실행되지 않으면 Pillow가 있는 Python 실행 파일을 지정한다. `$draft`는 담당 폴더로 바꾸고 `$clientJar`와 `$createJar`는 필요할 때 [프로젝트 버전](../../../gradle.properties)에 맞는 로컬 파일로 지정한다. 외부 스킬이나 별도 CLI 설치는 필요 없다.
+저장소 루트의 PowerShell에서 Python 3.10 이상과 Pillow를 사용한다. `python`이 실행되지 않으면 Pillow가 있는 Python 실행 파일을 지정한다. `$draft`는 시안 폴더로 바꾸고 `$clientJar`와 `$createJar`는 필요할 때 [프로젝트 버전](../../../gradle.properties)에 맞는 로컬 파일로 지정한다. 외부 스킬이나 별도 CLI 설치는 필요 없다.
 
 ```powershell
 $tools = '.agents/skills/create-apiculture-pixel-art/scripts'
@@ -56,7 +55,7 @@ python -B "$tools/analyze_palette.py" "$draft/front.png" --json
 python -B "$tools/validate_texture.py" "$draft/front.png" --kind block
 ```
 
-검수자는 `-B`로 검사만 실행한다. 미리보기와 차이 지도는 작가가 새 경로에 만든다. 도구 변경 시 `python -B .agents/skills/create-apiculture-pixel-art/tests/test_tools.py -v`로 검증한다.
+미리보기와 차이 지도는 시안 폴더의 새 경로에 만든다. 도구 변경 시 `python -B .agents/skills/create-apiculture-pixel-art/tests/test_tools.py -v`로 검증한다.
 
 ## 출처 및 라이선스
 
