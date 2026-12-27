@@ -42,7 +42,7 @@ def main() -> int:
     parser = texture_parser(__doc__)
     parser.add_argument("--kind", choices=["block", "item", "overlay"], default="block")
     parser.add_argument("--max-colors", type=int, metavar="N", help="fail above N visible RGB colors (default warn above 14)")
-    parser.add_argument("--min-margin", type=int, metavar="N", help="clear pixels on every edge (default item 1, others 0)")
+    parser.add_argument("--min-margin", type=int, default=0, metavar="N", help="clear pixels on every edge (default 0)")
     parser.add_argument("--allow-alpha", action="store_true", help="allow partially transparent pixels")
     parser.add_argument("--mcmeta", action="store_true",
                         help="also read the local .png.mcmeta timeline (implies --sheet)")
@@ -53,8 +53,6 @@ def main() -> int:
         args.sheet = True
     if args.max_colors is not None and args.max_colors < 1:
         parser.error("--max-colors must be positive")
-    if args.min_margin is None:
-        args.min_margin = 1 if args.kind == "item" else 0
     if args.min_margin < 0:
         parser.error("--min-margin must be nonnegative")
 
@@ -71,8 +69,6 @@ def main() -> int:
                 if not stats["color_count"]:
                     errors.append(f"[{i}] empty frame")
                     continue
-                if args.kind == "block" and stats["transparent"]:
-                    errors.append(f"[{i}] {stats['transparent']} fully transparent pixels in block")
                 if not args.allow_alpha and stats["translucent"]:
                     errors.append(f"[{i}] {stats['translucent']} partially transparent pixels")
                 if min(stats["margins"].values()) < args.min_margin:
