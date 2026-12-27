@@ -1,6 +1,6 @@
 # 시안 검수
 
-[아트 기준](../../../../art/References/README.md)과 사용자 요청에서 자산, 비교 버전, 변경 가능한 부위와 필요한 장면을 고른다. 실제 파일을 직접 살핀다. 검수만 요청받으면 `python -B`로 읽기 전용 검사만 실행하고 부족한 자료를 명시한다. `$tools`와 `$draft`는 [시작 문서](../SKILL.md)를 따른다.
+[아트 기준](../../../../art/References/README.md)과 사용자 요청에서 자산, 비교 버전, 변경 가능한 부위와 필요한 장면을 고른다. 실제 파일을 직접 살핀다. 검수만 요청받으면 mc-asset과 `python -B`의 읽기 전용 명령만 사용하고 부족한 자료를 명시한다. `$tools`와 `$draft`는 [시작 문서](../SKILL.md)를 따른다.
 
 ## 1. 부위별로 맞는 기준과 비교한다
 
@@ -26,6 +26,8 @@ python -B "$tools/compare_states.py" "$parts/wood/top.png" "$draft/top_0.png" --
 
 ## 2. 형식과 상태별 차이를 검사한다
 
+정적 PNG는 [mc-asset으로 형식과 스타일](mc-asset.md)을 확인한다. 아래 예시는 벌통의 16×16 규격과 상태별 변경 영역을 추가로 검사한다.
+
 ```powershell
 python -B "$tools/validate_texture.py" "$draft/front_off_0.png" --kind block --json
 python -B "$tools/compare_states.py" "$draft/front_off_0.png" "$draft/front_off_1.png" --allow '5,11,10,12' --require-change
@@ -36,7 +38,7 @@ python -B "$tools/compare_states.py" "$draft/top_0.png" "$draft/top_1.png" --all
 | 도구 | 해석 |
 | --- | --- |
 | `analyze_palette.py` | 완전 투명은 제외한 RGB별 수와 밝기, 알파 분포, 보이는 폭·높이와 사방 여백을 본다. `--region`을 주면 여백은 그 영역 기준이다. |
-| `validate_texture.py` | 정적 16×16, 비어 있지 않은 그림을 검사한다. 기본 `block`은 불투명, `item`은 최소 여백 1칸, `overlay`는 여백 제한이 없다. `--allow-alpha`는 부분 알파만 허용한다. |
+| `validate_texture.py` | 정적 16×16, 비어 있지 않은 그림을 검사한다. 모든 유형에서 완전 투명 픽셀과 여백 0칸을 허용한다. 반투명 픽셀은 `--allow-alpha`를 지정할 때만 허용한다. |
 | 색 수 | 14색 초과는 기본 경고다. `--max-colors N`은 명시한 상한을 초과하면 실패한다. 승인본이나 여러 레이어를 합친 면의 경고는 [색의 역할](palettes.md)로 해석한다. |
 | `compare_states.py` | 기본 입력은 정적 16×16 두 장이다. `--allow`는 양 끝 포함, 반복하면 합집합이다. 양쪽이 완전히 투명할 때만 숨은 RGB 차이를 무시한다. 알파 변화는 검사한다. |
 | 변경 요구 | `--identical`은 차이가 없어야 한다. `--require-change`는 각 쌍에 보이는 변화가 있어야 한다. `--allow`가 없으면 일반 비교는 모든 변화를 허용하며 `--jar` 또는 `--layer` 기준은 완전 일치를 요구한다. |
@@ -49,5 +51,5 @@ python -B "$tools/compare_states.py" "$draft/top_0.png" "$draft/top_1.png" --all
 ## 3. 플레이어가 보는 모습으로 판정한다
 
 - **블록**은 1배, 확대, 전개도와 두 사선에서 본다. 반복 재질은 3×3 벽, 기계는 네 개 밀착 장면에서 흑백으로도 상태를 구별한다. [블록 미리보기](block-texture.md)와 실제 모델의 요소 경계·UV는 따로 확인한다.
-- **아이템**은 밝은 슬롯과 어두운 슬롯에서 여백, 실루엣, 안쪽 빈칸과 상태별 차이가 유지되는지 본다.
+- **아이템**은 밝은 슬롯과 어두운 슬롯에서 윤곽이 의도치 않게 잘렸는지, 안쪽 빈칸과 상태별 차이가 유지되는지 본다. 가장자리에 닿는 것만으로는 결함으로 판정하지 않는다.
 - **보고**는 확인한 범위에서 `PASS`, 고칠 결함이 있으면 `REVISE`, 필요한 근거가 부족하면 `UNVERIFIED`로 시작한다. 문제마다 파일·면·프레임·좌표, 기대와 실제, 최소 수정안을 적는다. 픽셀, 미리보기, 모델, 인게임 결과를 나눠 보고한다.

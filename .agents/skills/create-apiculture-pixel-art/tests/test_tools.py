@@ -78,7 +78,7 @@ class ToolTests(unittest.TestCase):
         report = self.cli("analyze_palette", "item.png", "--json")["frames"][0]
         self.assertEqual(report["color_count"], 1)
         self.assertEqual(report["margins"], dict(left=1, top=2, right=1, bottom=2))
-        self.cli("validate_texture", "item.png", code=1)
+        self.cli("validate_texture", "item.png")
         self.cli("validate_texture", "item.png", "--kind", "item")
         self.cli("validate_texture", "item.png", "--kind", "item", "--min-margin", "2", code=1)
         item.putpixel((5, 5), (255, 0, 0, 100))
@@ -86,6 +86,18 @@ class ToolTests(unittest.TestCase):
         self.cli("validate_texture", "partial.png", "--kind", "overlay", code=1)
         self.cli("validate_texture", "partial.png", "--kind", "overlay", "--allow-alpha")
         self.cli("render_preview", "item.png", "--kind", "item", "-o", "slot.png")
+
+    def test_cutout_and_edge_pixels(self):
+        image = Image.new("RGBA", (16, 16))
+        image.save(self.root / "empty.png")
+        self.cli("validate_texture", "empty.png", code=1)
+        for x in range(16):
+            image.putpixel((x, 15 - x), (255, 255, 255, 255))
+        image.save(self.root / "diagonal.png")
+        for kind in ("block", "item"):
+            report = self.cli("validate_texture", "diagonal.png", "--kind", kind, "--json")
+            self.assertEqual(report["warnings"], [])
+        self.cli("validate_texture", "diagonal.png", "--kind", "item", "--min-margin", "1", code=1)
 
     def test_color_limit(self):
         block = Image.new("L", (16, 16))

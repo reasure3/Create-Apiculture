@@ -46,12 +46,14 @@ description: "Create: Apiculture 전용 Minecraft 픽셀 아트 스킬. 양봉 �
 
 ## 로컬 도구
 
-저장소 루트의 PowerShell에서 Python 3.10 이상과 Pillow를 사용한다. `python`이 실행되지 않으면 Pillow가 있는 Python 실행 파일을 지정한다. `$draft`는 시안 폴더로 바꾸고 `$clientJar`와 `$createJar`는 필요할 때 [프로젝트 버전](../../../gradle.properties)에 맞는 로컬 파일로 지정한다. 외부 스킬이나 별도 CLI 설치는 필요 없다.
+저장소 루트의 PowerShell에서 [mc-asset 사용 가이드](references/mc-asset.md)에 따라 일반 PNG 분석, 스타일 검수, 애니메이션 검사와 단일 미리보기를 진행한다. Node.js 22 이상과 npm의 npx를 사용한다. 패키지를 프로젝트에 설치하거나 전역 등록할 필요는 없다.
+
+16×16 규격, JAR 재질, 승인 레이어, 변경 허용 영역과 프로젝트 전용 비교 장면에는 Python 3.10 이상과 Pillow를 사용한다. `python`이 실행되지 않으면 Pillow가 있는 Python 실행 파일을 지정한다. `$draft`는 시안 폴더로 바꾸고 `$clientJar`와 `$createJar`는 필요할 때 [프로젝트 버전](../../../gradle.properties)에 맞는 로컬 파일로 지정한다.
 
 ```powershell
 $tools = '.agents/skills/create-apiculture-pixel-art/scripts'
 $draft = 'art/Drafts/<asset>/vNN'
-python -B "$tools/analyze_palette.py" "$draft/front.png" --json
+npx --yes mc-asset@0.8.0 analyze "$draft/front.png" --json
 python -B "$tools/validate_texture.py" "$draft/front.png" --kind block
 ```
 

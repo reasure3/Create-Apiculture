@@ -23,8 +23,13 @@
 
 ## 물리적인 프레임과 재생 설정을 따로 검사한다
 
+[mc-asset](mc-asset.md)으로 프레임 간 변화와 루프 경계, 프레임별 스타일을 확인한다. 아래 Python 명령으로 16×16 규격과 재생 순서, 허용 영역을 대조한다.
+
 ```powershell
-python -B "$tools/validate_texture.py" "$draft/front_on_0.png" --mcmeta --json
+$sheet = "$draft/front_on_0.png"
+npx --yes mc-asset@0.8.0 animate validate "$sheet" --mcmeta "$sheet.mcmeta" --deltas --json
+npx --yes mc-asset@0.8.0 style lint "$sheet" --mcmeta "$sheet.mcmeta" --category block --json
+python -B "$tools/validate_texture.py" "$sheet" --mcmeta --json
 python -B "$tools/compare_states.py" "$draft/front_off_0.png" "$draft/front_on_0.png" --sheet --allow '5,3,10,5' --require-change --json
 python -B "$tools/compare_states.py" "$draft/front_on_1.png" "$draft/front_on_2.png" --sheet --allow '5,11,10,12' --allow '9,13,9,13' --require-change
 ```
