@@ -1,0 +1,10 @@
+{
+  "parent": "createapiculture:block/mechanical_beehive",
+  "textures": {
+    "back": "createapiculture:block/mechanical_beehive/back",
+    "bottom": "createapiculture:block/mechanical_beehive/bottom",
+    "front": "createapiculture:block/mechanical_beehive/front_on_2",
+    "side": "createapiculture:block/mechanical_beehive/side",
+    "top": "createapiculture:block/mechanical_beehive/top_1"
+  }
+}
