@@ -28,7 +28,8 @@ object ModItems {
         REGISTRATE.addRawLang(BeeAdmissionIssue.BABY.translationKey, " - Baby × %s")
         REGISTRATE.addRawLang(BeeAdmissionIssue.STUNG.translationKey, " - Dying × %s")
         REGISTRATE.addRawLang(BeeAdmissionIssue.DEAD.translationKey, " - Dead × %s")
-        REGISTRATE.addRawLang(BeeCatcherItem.CAPTURE, "Right-click a bee to catch it.")
-        REGISTRATE.addRawLang(BeeCatcherItem.RELEASE, "Shift + right-click a block to release one bee.")
+        REGISTRATE.addRawLang(BeeCatcherItem.CAPTURE, "Right-click a bee to catch it or a Mechanical Beehive to add bees.")
+        REGISTRATE.addRawLang(BeeCatcherItem.TRANSFER, "Shift + right-click a Mechanical Beehive to take out one bee.")
+        REGISTRATE.addRawLang(BeeCatcherItem.RELEASE, "Shift + right-click another block to release one bee.")
     }
 }

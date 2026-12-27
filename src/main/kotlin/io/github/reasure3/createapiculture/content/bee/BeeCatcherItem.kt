@@ -2,6 +2,7 @@ package io.github.reasure3.createapiculture.content.bee
 
 import io.github.reasure3.createapiculture.CreateApiculture
 import io.github.reasure3.createapiculture.content.hive.MechanicalBeehiveBlock
+import io.github.reasure3.createapiculture.content.hive.MechanicalBeehiveBlockEntity
 import io.github.reasure3.createapiculture.registry.ModDataComponents
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
@@ -23,6 +24,7 @@ class BeeCatcherItem(properties: Properties) : Item(properties) {
         const val COUNT = "item.createapiculture.bee_catcher.count"
         const val INELIGIBLE = "item.createapiculture.bee_catcher.ineligible"
         const val CAPTURE = "item.createapiculture.bee_catcher.capture"
+        const val TRANSFER = "item.createapiculture.bee_catcher.transfer"
         const val RELEASE = "item.createapiculture.bee_catcher.release"
 
         fun bees(stack: ItemStack): List<StoredBee> =
@@ -44,12 +46,41 @@ class BeeCatcherItem(properties: Properties) : Item(properties) {
         if (player.level().isClientSide) return InteractionResult.SUCCESS
 
         val stored = StoredBee.of(target) ?: return InteractionResult.FAIL
-        // Keep the original stack in hand so vanilla still sees it after the interaction.
-        val remaining = if (catcher.count > 1) catcher.split(catcher.count - 1) else ItemStack.EMPTY
-        catcher.set(ModDataComponents.STORED_BEES.get(), occupants + stored)
-        if (!remaining.isEmpty) player.inventory.placeItemBackInInventory(remaining)
+        fillCatcher(player, catcher, occupants + stored)
         // Discarding the bee also dismounts its passengers without removing them.
         target.discard()
+        return InteractionResult.CONSUME
+    }
+
+    private fun fillCatcher(player: Player, catcher: ItemStack, occupants: List<StoredBee>) {
+        // Keep the original stack in hand so vanilla still sees it after the interaction.
+        val remaining = if (catcher.count > 1) catcher.split(catcher.count - 1) else ItemStack.EMPTY
+        catcher.set(ModDataComponents.STORED_BEES.get(), occupants)
+        if (!remaining.isEmpty) player.inventory.placeItemBackInInventory(remaining)
+    }
+
+    // Handle hive transfers before creative mode restores the stack count after useOn.
+    override fun onItemUseFirst(stack: ItemStack, context: UseOnContext): InteractionResult {
+        val level = context.level
+        if (level.getBlockState(context.clickedPos).block !is MechanicalBeehiveBlock) return InteractionResult.PASS
+        val player = context.player ?: return InteractionResult.PASS
+        val occupants = bees(stack)
+        val extracting = context.isSecondaryUseActive
+        if (extracting && occupants.size >= CAPACITY) return InteractionResult.FAIL
+        if (!extracting && occupants.isEmpty()) return InteractionResult.PASS
+        if (level.isClientSide) return InteractionResult.SUCCESS
+
+        val hive = level.getBlockEntity(context.clickedPos) as? MechanicalBeehiveBlockEntity
+            ?: return InteractionResult.FAIL
+        if (extracting) {
+            val bee = hive.extractBee() ?: return InteractionResult.FAIL
+            // Prepend so repeated extractions preserve the hive's order in the catcher.
+            fillCatcher(player, stack, listOf(bee) + occupants)
+        } else {
+            val remaining = hive.admitBees(occupants)
+            if (remaining.size == occupants.size) return InteractionResult.FAIL
+            stack.set(ModDataComponents.STORED_BEES.get(), remaining)
+        }
         return InteractionResult.CONSUME
     }
 
@@ -89,6 +120,7 @@ class BeeCatcherItem(properties: Properties) : Item(properties) {
             }
         }
         tooltip.add(Component.translatable(CAPTURE).withStyle(ChatFormatting.GRAY))
+        tooltip.add(Component.translatable(TRANSFER).withStyle(ChatFormatting.GRAY))
         tooltip.add(Component.translatable(RELEASE).withStyle(ChatFormatting.GRAY))
     }
 }

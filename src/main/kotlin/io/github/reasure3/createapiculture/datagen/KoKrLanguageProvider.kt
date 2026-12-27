@@ -20,8 +20,9 @@ class KoKrLanguageProvider(output: PackOutput) : LanguageProvider(output, Create
         add(BeeAdmissionIssue.BABY.translationKey, " - 아기 × %s")
         add(BeeAdmissionIssue.STUNG.translationKey, " - 죽어가는 중 × %s")
         add(BeeAdmissionIssue.DEAD.translationKey, " - 사망 × %s")
-        add(BeeCatcherItem.CAPTURE, "벌을 우클릭해 포획합니다.")
-        add(BeeCatcherItem.RELEASE, "Shift + 블록 우클릭으로 한 마리씩 풀어 줍니다.")
+        add(BeeCatcherItem.CAPTURE, "벌을 우클릭해 포획하고 기계식 벌통을 우클릭해 입주시킵니다.")
+        add(BeeCatcherItem.TRANSFER, "기계식 벌통을 Shift + 우클릭해 한 마리씩 꺼냅니다.")
+        add(BeeCatcherItem.RELEASE, "다른 블록을 Shift + 우클릭해 한 마리씩 풀어 줍니다.")
         add(ModBlocks.MECHANICAL_BEEHIVE.get(), "기계식 벌통")
     }
 

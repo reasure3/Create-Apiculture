@@ -1,13 +1,14 @@
 {
   "block.createapiculture.mechanical_beehive": "기계식 벌통",
   "item.createapiculture.bee_catcher": "벌 포획통",
-  "item.createapiculture.bee_catcher.capture": "벌을 우클릭해 포획합니다.",
+  "item.createapiculture.bee_catcher.capture": "벌을 우클릭해 포획하고 기계식 벌통을 우클릭해 입주시킵니다.",
   "item.createapiculture.bee_catcher.count": "%s / %s마리",
   "item.createapiculture.bee_catcher.ineligible": "입주 불가: %s마리",
   "item.createapiculture.bee_catcher.ineligible.baby": " - 아기 × %s",
   "item.createapiculture.bee_catcher.ineligible.dead": " - 사망 × %s",
   "item.createapiculture.bee_catcher.ineligible.stung": " - 죽어가는 중 × %s",
-  "item.createapiculture.bee_catcher.release": "Shift + 블록 우클릭으로 한 마리씩 풀어 줍니다.",
+  "item.createapiculture.bee_catcher.release": "다른 블록을 Shift + 우클릭해 한 마리씩 풀어 줍니다.",
+  "item.createapiculture.bee_catcher.transfer": "기계식 벌통을 Shift + 우클릭해 한 마리씩 꺼냅니다.",
   "item.createapiculture.bee_frame": "벌집틀",
   "itemGroup.createapiculture.main": "Create: Apiculture"
 }
