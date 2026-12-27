@@ -5,6 +5,7 @@ import io.github.reasure3.createapiculture.datagen.KoKrLanguageProvider
 import io.github.reasure3.createapiculture.registry.ModBlockEntities
 import io.github.reasure3.createapiculture.registry.ModBlocks
 import io.github.reasure3.createapiculture.registry.ModCreativeTabs
+import io.github.reasure3.createapiculture.registry.ModDataComponents
 import io.github.reasure3.createapiculture.registry.ModItems
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
@@ -20,6 +21,7 @@ class CreateApiculture(modBus: IEventBus) {
     }
 
     init {
+        ModDataComponents.register(modBus)
         ModCreativeTabs.register(modBus)
         ModItems.register()
         ModBlocks.register()
