@@ -1,6 +1,6 @@
 # 기계식 벌통
 
-[디자인과 상태 규칙](../../../docs/mechanical-beehive-art.ko.md) · [공용 부품](../../References/common/) · [벌통 전용 도안](overlays/) · [게임용 완성 면](../../../src/main/resources/assets/createapiculture/textures/block/mechanical_beehive/)
+[형태와 재질 기준](../../References/README.md#기계식-벌통) · [공용 부품](../../References/common/) · [벌통 전용 도안](overlays/) · [게임용 완성 면](../../../src/main/resources/assets/createapiculture/textures/block/mechanical_beehive/)
 
 모든 레이어는 16×16이다. 왼쪽 위를 맞추고 표의 왼쪽부터 순서대로 겹친다. 투명한 가장자리도 좌표에 포함한다.
 

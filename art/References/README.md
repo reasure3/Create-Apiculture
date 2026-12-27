@@ -14,9 +14,9 @@
 
 | 부위 | 16×16 자체 제작 레이어와 합성 순서 |
 | --- | --- |
-| 금속 띠 | [rim.png](common/rim.png) 한 장을 각 면 바깥 2칸에 같은 방향으로 쓴다. 네 변과 모서리 112칸을 보존한다. |
+| 금속 띠 | [rim.png](common/rim.png) 한 장을 각 면 바깥 2칸에 같은 방향으로 쓴다. 네 변과 모서리 112칸을 보존한다. 모서리 사이의 네 변은 모두 바깥 줄이 어둡고 안쪽 줄이 밝다. |
 | 구리 파이프가 있는 밑면 | 빈 면에 `rim.png` → [collar.png](common/collar.png) 44칸 → [pipe.png](common/pipe.png) 100칸을 놓는다. [완성 밑면](../../src/main/resources/assets/createapiculture/textures/block/mechanical_beehive/bottom.png)과 비교한다. 목재는 깔지 않는다. |
-| 벌통 정면·양옆·뒷면 | [wood/wall.png](common/wood/wall.png) → `rim.png` → 해당 면의 기능부 순이다. 뒷면에는 기능부가 없다. 중앙 12×12의 노출된 결을 유지한다. |
+| 벌통 정면·양옆·뒷면 | [wood/wall.png](common/wood/wall.png) → `rim.png` → 해당 면의 기능부 순이다. 뒷면에는 기능부가 없다. 중앙 12×12의 노출된 결을 유지한다. 가로줄(y 9)은 같은 색이 왼쪽부터 2·1·3·2·1·1·2칸씩 이어진다. |
 | 벌통 윗면 | [wood/top.png](common/wood/top.png) → `rim.png` → [overlays/grooves.png](../Designs/mechanical_beehive/overlays/grooves.png) → 장착 수에 맞는 손잡이 순이다. 0개면 홈까지 그린다. |
 
 모든 레이어는 좌상단 (0, 0)을 맞춰 원래 크기로 겹친다. 편집은 새 시안에서 하고 기준 도안은 읽기만 한다. 같은 부위를 새 장치에 재사용할 때도 이 파일부터 확인한다. 급수대처럼 수종별 원본 판자 ID를 지정한 부위는 아래의 별도 기준을 따른다.

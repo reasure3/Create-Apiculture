@@ -5,7 +5,7 @@ description: "Create: Apiculture 전용 Minecraft 픽셀 아트 스킬. 양봉 �
 
 # Create: Apiculture 픽셀 아트
 
-[프로젝트 아트 기준](../../../art/References/README.md)이 있으면 먼저 읽는다. 사용자가 바꾸려는 부분과 **1배에서 플레이어가 알아봐야 할 기능**을 정한다. 텍스처 수정에서는 첫 시안의 치수와 기능 배치를 고정한다. 작동 방식은 [양봉 기획](../../../docs/apiculture-design.ko.md), 외형은 해당 자산의 최신 승인 자료에서 확인한다. 자료가 없으면 제공된 파일로 진행하고 확인하지 못한 부분을 남긴다.
+[프로젝트 아트 기준](../../../art/References/README.md)이 있으면 먼저 읽는다. 사용자가 바꾸려는 부분과 **1배에서 플레이어가 알아봐야 할 기능**을 정한다. 텍스처 수정에서는 첫 시안의 치수와 기능 배치를 고정한다. 작동 방식은 구현 코드에서, 외형은 해당 자산의 최신 승인 자료에서 확인한다. 로컬 기획과 디자인 문서가 필요하면 [저장소 지침](../../../AGENTS.md#repository-wide-rules)의 열람 범위를 따른다. 자료가 없으면 제공된 파일로 진행하고 확인하지 못한 부분을 남긴다.
 
 ## 부위마다 비교 기준을 정한다
 
@@ -15,7 +15,7 @@ description: "Create: Apiculture 전용 Minecraft 픽셀 아트 스킬. 양봉 �
 | 원본 재질 연결 | 해당 버전의 리소스 ID와 UV로 연결한다. 해상도, 방향, 노출된 결, 색조와 애니메이션 경로를 확인한다. |
 | 새 도안 | 참조할 재질과 색의 역할을 고르고 고유한 형태와 무늬를 그린다. 1배 가독성과 주변 블록과의 조화를 평가한다. |
 
-**금속 띠, 구리 파이프 밑면, 벌통 바탕**을 쓸 때는 [프로젝트 공통 자체 도안](../../../art/References/README.md#공통으로-재사용할-자체-도안)을 우선한다. [공용 폴더](../../../art/References/common/)의 `rim.png`, `collar.png`와 `pipe.png`, `wood/wall.png`와 `wood/top.png`를 재사용한다. 이 부위에 바닐라나 Create의 픽셀·UV를 대입하지 않는다. 공용 레이어가 없으면 [기계식 벌통의 완성 면](../../../docs/mechanical-beehive-art.ko.md)에서 확인 가능한 범위만 비교한다.
+**금속 띠, 구리 파이프 밑면, 벌통 바탕**을 쓸 때는 [프로젝트 공통 자체 도안](../../../art/References/README.md#공통으로-재사용할-자체-도안)을 우선한다. [공용 폴더](../../../art/References/common/)의 `rim.png`, `collar.png`와 `pipe.png`, `wood/wall.png`와 `wood/top.png`를 재사용한다. 이 부위에 바닐라나 Create의 픽셀·UV를 대입하지 않는다. 공용 레이어가 없으면 [기계식 벌통의 완성 면](../../../src/main/resources/assets/createapiculture/textures/block/mechanical_beehive/)에서 확인 가능한 범위만 비교한다.
 
 수종별 원본 판자를 지정한 급수대에는 재질 ID와 UV 검사를 적용한다. 제3자 그림을 따라 그리거나 파일로 동봉하지 않는다.
 
