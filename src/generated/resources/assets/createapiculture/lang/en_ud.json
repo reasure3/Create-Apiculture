@@ -1,5 +1,14 @@
 {
   "block.createapiculture.mechanical_beehive": "ǝʌıɥǝǝᗺ ןɐɔıuɐɥɔǝW",
+  "item.createapiculture.bee_catcher": "ɹǝɥɔʇɐƆ ǝǝᗺ",
+  "item.createapiculture.bee_catcher.capture": "˙sǝǝq ppɐ oʇ ǝʌıɥǝǝᗺ ןɐɔıuɐɥɔǝW ɐ ɹo ʇı ɥɔʇɐɔ oʇ ǝǝq ɐ ʞɔıןɔ-ʇɥbıᴚ",
+  "item.createapiculture.bee_catcher.count": "%s / %s :sǝǝᗺ",
+  "item.createapiculture.bee_catcher.ineligible": "%s :ǝʌıɥ ɹǝʇuǝ ʇouuɐƆ",
+  "item.createapiculture.bee_catcher.ineligible.baby": "%s × ʎqɐᗺ - ",
+  "item.createapiculture.bee_catcher.ineligible.dead": "%s × pɐǝᗡ - ",
+  "item.createapiculture.bee_catcher.ineligible.stung": "%s × buıʎᗡ - ",
+  "item.createapiculture.bee_catcher.release": "˙ǝǝq ǝuo ǝsɐǝןǝɹ oʇ ʞɔoןq ɹǝɥʇouɐ ʞɔıןɔ-ʇɥbıɹ + ʇɟıɥS",
+  "item.createapiculture.bee_catcher.transfer": "˙ǝǝq ǝuo ʇno ǝʞɐʇ oʇ ǝʌıɥǝǝᗺ ןɐɔıuɐɥɔǝW ɐ ʞɔıןɔ-ʇɥbıɹ + ʇɟıɥS",
   "item.createapiculture.bee_frame": "ǝɯɐɹℲ ǝǝᗺ",
   "itemGroup.createapiculture.main": "ǝɹnʇןnɔıdⱯ :ǝʇɐǝɹƆ"
 }

@@ -1,5 +1,14 @@
 {
   "block.createapiculture.mechanical_beehive": "Mechanical Beehive",
+  "item.createapiculture.bee_catcher": "Bee Catcher",
+  "item.createapiculture.bee_catcher.capture": "Right-click a bee to catch it or a Mechanical Beehive to add bees.",
+  "item.createapiculture.bee_catcher.count": "Bees: %s / %s",
+  "item.createapiculture.bee_catcher.ineligible": "Cannot enter hive: %s",
+  "item.createapiculture.bee_catcher.ineligible.baby": " - Baby × %s",
+  "item.createapiculture.bee_catcher.ineligible.dead": " - Dead × %s",
+  "item.createapiculture.bee_catcher.ineligible.stung": " - Dying × %s",
+  "item.createapiculture.bee_catcher.release": "Shift + right-click another block to release one bee.",
+  "item.createapiculture.bee_catcher.transfer": "Shift + right-click a Mechanical Beehive to take out one bee.",
   "item.createapiculture.bee_frame": "Bee Frame",
   "itemGroup.createapiculture.main": "Create: Apiculture"
 }
