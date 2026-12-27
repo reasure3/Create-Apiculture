@@ -1,5 +1,7 @@
 {
   "block.createapiculture.mechanical_beehive": "Mechanical Beehive",
+  "block.createapiculture.mechanical_beehive.bees": "Bees: %s / %s",
+  "block.createapiculture.mechanical_beehive.frames": "Bee Frames: %s / %s",
   "item.createapiculture.bee_catcher": "Bee Catcher",
   "item.createapiculture.bee_catcher.capture": "Right-click a bee to catch it or a Mechanical Beehive to add bees.",
   "item.createapiculture.bee_catcher.count": "Bees: %s / %s",

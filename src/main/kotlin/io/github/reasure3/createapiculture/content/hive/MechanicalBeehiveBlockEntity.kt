@@ -17,7 +17,7 @@ class MechanicalBeehiveBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
     private val bees = HiveBees()
 
     val capacity: Int
-        get() = 3 * (1 + blockState.getValue(MechanicalBeehiveBlock.FRAMES))
+        get() = MechanicalBeehiveBlock.capacityFor(blockState.getValue(MechanicalBeehiveBlock.FRAMES))
 
     fun admitBees(candidates: List<StoredBee>): List<StoredBee> {
         val remaining = bees.admit(candidates, capacity)

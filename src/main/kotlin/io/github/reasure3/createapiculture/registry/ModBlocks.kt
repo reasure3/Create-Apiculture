@@ -26,5 +26,8 @@ object ModBlocks {
             }.build()
             .register()
 
-    fun register() = Unit
+    fun register() {
+        REGISTRATE.addRawLang(MechanicalBeehiveBlock.BEES_TOOLTIP, "Bees: %s / %s")
+        REGISTRATE.addRawLang(MechanicalBeehiveBlock.FRAMES_TOOLTIP, "Bee Frames: %s / %s")
+    }
 }
