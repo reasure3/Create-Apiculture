@@ -3,6 +3,7 @@ package io.github.reasure3.createapiculture.datagen
 import io.github.reasure3.createapiculture.CreateApiculture
 import io.github.reasure3.createapiculture.content.bee.BeeAdmissionIssue
 import io.github.reasure3.createapiculture.content.bee.BeeCatcherItem
+import io.github.reasure3.createapiculture.content.hive.MechanicalBeehiveBlock
 import io.github.reasure3.createapiculture.registry.ModBlocks
 import io.github.reasure3.createapiculture.registry.ModCreativeTabs
 import io.github.reasure3.createapiculture.registry.ModItems
@@ -24,6 +25,8 @@ class KoKrLanguageProvider(output: PackOutput) : LanguageProvider(output, Create
         add(BeeCatcherItem.TRANSFER, "기계식 벌통을 Shift + 우클릭해 한 마리씩 꺼냅니다.")
         add(BeeCatcherItem.RELEASE, "다른 블록을 Shift + 우클릭해 한 마리씩 풀어 줍니다.")
         add(ModBlocks.MECHANICAL_BEEHIVE.get(), "기계식 벌통")
+        add(MechanicalBeehiveBlock.BEES_TOOLTIP, "벌 : %s / %s마리")
+        add(MechanicalBeehiveBlock.FRAMES_TOOLTIP, "벌집틀: %s / %s개")
     }
 
     companion object {
