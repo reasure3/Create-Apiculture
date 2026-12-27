@@ -12,6 +12,7 @@
 ## 공개 도안
 
 - [기계식 벌통](Designs/mechanical_beehive/README.md) — 통풍 표시, 꿀창, 벌집틀 손잡이와 면별 합성 순서
+- [벌집틀](Designs/bee_frame/README.md) — 손잡이와 가로살 하나가 있는 아이템 텍스처
 - [공동 급수대](Designs/watering_station/README.md) — 부유식 고리, 수위별 공용 모델 5개와 안산암 합금 꺾쇠
 
 ## 작업 순서
