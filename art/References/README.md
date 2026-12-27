@@ -36,8 +36,8 @@
 | 정면 | 바깥 2칸 테두리, 가로 판재와 8×2 입구(x 4–11, y 7–8) | 벽면과 금속 테두리 |
 | 정면 위 | 통풍 표시판(x 5–10, y 3–5) | [도안](../Designs/mechanical_beehive/overlays/)의 OFF는 정지하고 ON은 기본, left, alt, right 순서로 200ms씩 반복한다. 보간은 끈다. |
 | 정면 아래 | [회색 유리 꿀창](../Designs/mechanical_beehive/overlays/front_off_0.png)(x 5–10, y 11–12) | 빈 부분은 #4C4C4C, 반사는 (6,11) #A7AEA7와 (9,12) #797C7A이다. 한 줄은 윗줄 유리만 남긴다. 가득 찼을 때만 (9,13)에 꿀 한 방울을 더한다. 빈 유리의 갈색 양끝을 보존한다. |
-| 양옆 | 통풍구(x 5–10, y 8–11) | [측면 도안](../Designs/mechanical_beehive/overlays/side.png)을 양쪽에 적용한다. 바깥 한 칸의 통풍구 테두리까지 보존한다. |
-| 윗면 | 손잡이 3자리(x 3–12, y 11–12, 7–8, 3–4) | [목재 손잡이](../Designs/mechanical_beehive/overlays/top_1.png)에 양끝 금속 두 칸과 중앙 반사광을 유지한다. 빈 자리에는 [갈색 홈](../Designs/mechanical_beehive/overlays/grooves.png)을 x 4–11, y 11·7·3에 양끝을 짙게 한 갈색 3색으로 한 줄씩 그린다. 앞에서부터 틀 0–3개를 넣으면 손잡이가 해당 홈을 완전히 가린다. 꿀 양과 독립적이다. |
+| 양옆 | 통풍구(x 5–10, y 8–11) | [측면 도안](../Designs/mechanical_beehive/overlays/side.png)을 양쪽에 적용한다. 둘레 한 칸의 목재 마감을 유지한다. 위아래 테두리(x 5–10)는 왼쪽부터 같은 색이 위(y 7)는 3·2·1칸, 아래(y 12)는 1·2·3칸씩 이어진다. |
+| 윗면 | 손잡이 3자리(x 3–12, y 11–12, 7–8, 3–4) | [목재 손잡이](../Designs/mechanical_beehive/overlays/top_1.png)에 양끝 금속 두 칸과 중앙 반사광을 유지한다. 빈 자리에는 [갈색 홈](../Designs/mechanical_beehive/overlays/grooves.png)을 x 4–11, y 11·7·3에 양끝보다 안쪽을 짙게 한 갈색 3색으로 한 줄씩 그린다. 앞에서부터 틀 0–3개를 넣으면 손잡이가 해당 홈을 완전히 가린다. 꿀 양과 독립적이다. |
 | 뒷면과 밑면 | 뒷면은 판재, 바닥 중앙은 [사각 배출구](common/pipe.png) | 중앙 10×10 배출구에 6×6 관구와 4×4 중심을 유지한다. 고정띠와 테두리는 별도 도안이다. |
 
 ### 벌집틀 아이템 제작 시
