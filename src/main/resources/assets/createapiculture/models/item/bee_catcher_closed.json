@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createapiculture:item/bee_catcher_closed"
+  }
+}
