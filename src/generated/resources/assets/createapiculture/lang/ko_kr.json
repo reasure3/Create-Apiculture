@@ -2,6 +2,7 @@
   "block.createapiculture.mechanical_beehive": "기계식 벌통",
   "block.createapiculture.mechanical_beehive.bees": "벌 : %s / %s마리",
   "block.createapiculture.mechanical_beehive.frames": "벌집틀: %s / %s개",
+  "block.createapiculture.mechanical_beehive.move_bees": "벌집틀을 빼려면 벌 %s마리를 먼저 옮기세요.",
   "item.createapiculture.bee_catcher": "벌 포획통",
   "item.createapiculture.bee_catcher.capture": "벌을 우클릭해 포획하고 기계식 벌통을 우클릭해 입주시킵니다.",
   "item.createapiculture.bee_catcher.count": "%s / %s마리",
