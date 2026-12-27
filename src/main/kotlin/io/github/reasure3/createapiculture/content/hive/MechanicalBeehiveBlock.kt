@@ -4,8 +4,13 @@ import com.mojang.serialization.MapCodec
 import com.simibubi.create.content.equipment.wrench.IWrenchable
 import com.simibubi.create.foundation.block.IBE
 import io.github.reasure3.createapiculture.registry.ModBlockEntities
+import io.github.reasure3.createapiculture.registry.ModDataComponents
+import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -42,6 +47,20 @@ class MechanicalBeehiveBlock(properties: Properties) :
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState =
         defaultBlockState().setValue(FACING, context.horizontalDirection.opposite)
+
+    // Creative breaking skips the loot table. Preserve occupied hives like vanilla beehives.
+    override fun playerWillDestroy(level: Level, pos: BlockPos, state: BlockState, player: Player): BlockState {
+        if (!level.isClientSide && player.isCreative) {
+            val hive = level.getBlockEntity(pos) as? MechanicalBeehiveBlockEntity
+            val contents = hive?.collectComponents()
+            if (contents != null && contents.has(ModDataComponents.STORED_BEES.get())) {
+                val drop = ItemStack(this)
+                drop.applyComponents(contents)
+                popResource(level, pos, drop)
+            }
+        }
+        return super.playerWillDestroy(level, pos, state, player)
+    }
 
     override fun getBlockEntityClass() = MechanicalBeehiveBlockEntity::class.java
 

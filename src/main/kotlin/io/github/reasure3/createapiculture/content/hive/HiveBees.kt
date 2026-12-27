@@ -24,17 +24,24 @@ internal class HiveBees {
 
     fun extract(): StoredBee? = residents.removeLastOrNull()
 
+    fun snapshot(): List<StoredBee> = residents.toList()
+
+    fun restore(bees: List<StoredBee>) {
+        residents.clear()
+        residents.addAll(bees)
+    }
+
     fun save(tag: CompoundTag) {
-        tag.put("bees", CODEC.encodeStart(NbtOps.INSTANCE, residents).getOrThrow())
+        tag.put(TAG, CODEC.encodeStart(NbtOps.INSTANCE, residents).getOrThrow())
     }
 
     fun load(tag: CompoundTag) {
-        residents.clear()
-        val data = tag.get("bees") ?: return
-        residents.addAll(CODEC.parse(NbtOps.INSTANCE, data).getOrThrow())
+        val data = tag.get(TAG)
+        restore(if (data == null) emptyList() else CODEC.parse(NbtOps.INSTANCE, data).getOrThrow())
     }
 
-    private companion object {
-        val CODEC: Codec<List<StoredBee>> = StoredBee.CODEC.listOf()
+    companion object {
+        const val TAG = "bees"
+        private val CODEC: Codec<List<StoredBee>> = StoredBee.CODEC.listOf()
     }
 }
