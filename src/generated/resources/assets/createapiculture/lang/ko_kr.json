@@ -1,4 +1,5 @@
 {
+  "block.createapiculture.mechanical_beehive": "기계식 벌통",
   "item.createapiculture.bee_frame": "벌집틀",
   "itemGroup.createapiculture.main": "Create: Apiculture"
 }

@@ -2,6 +2,8 @@ package io.github.reasure3.createapiculture
 
 import com.simibubi.create.foundation.data.CreateRegistrate
 import io.github.reasure3.createapiculture.datagen.KoKrLanguageProvider
+import io.github.reasure3.createapiculture.registry.ModBlockEntities
+import io.github.reasure3.createapiculture.registry.ModBlocks
 import io.github.reasure3.createapiculture.registry.ModCreativeTabs
 import io.github.reasure3.createapiculture.registry.ModItems
 import net.neoforged.bus.api.IEventBus
@@ -20,6 +22,8 @@ class CreateApiculture(modBus: IEventBus) {
     init {
         ModCreativeTabs.register(modBus)
         ModItems.register()
+        ModBlocks.register()
+        ModBlockEntities.register()
         REGISTRATE.registerEventListeners(modBus)
         modBus.addListener(KoKrLanguageProvider::gather)
     }
