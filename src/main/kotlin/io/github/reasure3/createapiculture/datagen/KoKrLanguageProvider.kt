@@ -27,6 +27,7 @@ class KoKrLanguageProvider(output: PackOutput) : LanguageProvider(output, Create
         add(ModBlocks.MECHANICAL_BEEHIVE.get(), "기계식 벌통")
         add(MechanicalBeehiveBlock.BEES_TOOLTIP, "벌 : %s / %s마리")
         add(MechanicalBeehiveBlock.FRAMES_TOOLTIP, "벌집틀: %s / %s개")
+        add(MechanicalBeehiveBlock.MOVE_BEES, "벌집틀을 빼려면 벌 %s마리를 먼저 옮기세요.")
     }
 
     companion object {

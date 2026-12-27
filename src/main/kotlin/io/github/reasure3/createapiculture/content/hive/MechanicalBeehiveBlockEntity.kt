@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState
 class MechanicalBeehiveBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
     BlockEntity(type, pos, state) {
     private val bees = HiveBees()
+    val beeCount: Int get() = bees.size
 
     val capacity: Int
         get() = MechanicalBeehiveBlock.capacityFor(blockState.getValue(MechanicalBeehiveBlock.FRAMES))

@@ -8,6 +8,7 @@ import net.minecraft.nbt.NbtOps
 
 internal class HiveBees {
     private val residents = ArrayDeque<StoredBee>()
+    val size: Int get() = residents.size
 
     /** Select from the back, preserving the relative order of both groups. */
     fun admit(candidates: List<StoredBee>, capacity: Int): List<StoredBee> {
