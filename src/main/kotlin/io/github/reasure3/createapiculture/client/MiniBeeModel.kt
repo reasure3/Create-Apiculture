@@ -19,11 +19,32 @@ import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 class MiniBeeModel(root: ModelPart) : Model(RenderType::entityTranslucentCull) {
     val body: ModelPart = root.getChild("body")
     val leftWing: ModelPart = body.getChild("left_wing")
     val rightWing: ModelPart = body.getChild("right_wing")
+
+    private val leftAntenna = body.getChild("left_antenna")
+    private val rightAntenna = body.getChild("right_antenna")
+    private val legs = LEG_OFFSETS.indices.flatMap { index ->
+        listOf(body.getChild("left_leg_$index"), body.getChild("right_leg_$index"))
+    }
+
+    fun animateFlight(ageInTicks: Float) {
+        val hover = sin(ageInTicks * 0.22f)
+        val flap = WING_ANGLE + 0.65f * sin(ageInTicks * 2.1f)
+        leftWing.zRot = flap
+        rightWing.zRot = -flap
+        body.y = -0.8f * hover
+        body.xRot = 0.08f * cos(ageInTicks * 0.22f)
+        leftAntenna.xRot = 0.12f * sin(ageInTicks * 0.32f)
+        rightAntenna.xRot = leftAntenna.xRot
+        val legAngle = 0.32f + 0.1f * hover
+        legs.forEach { it.xRot = legAngle }
+    }
 
     override fun renderToBuffer(
         poseStack: PoseStack,
@@ -39,6 +60,7 @@ class MiniBeeModel(root: ModelPart) : Model(RenderType::entityTranslucentCull) {
         val LAYER = ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CreateApiculture.ID, "mini_bee"), "main")
         val TEXTURE: ResourceLocation = ResourceLocation.fromNamespaceAndPath(CreateApiculture.ID, "textures/entity/mini_bee.png")
 
+        private val LEG_OFFSETS = floatArrayOf(-2f, 0f, 2f)
         private const val TILT = (PI / 8).toFloat()
         private const val WING_ANGLE = (PI / 4).toFloat()
 
@@ -69,16 +91,16 @@ class MiniBeeModel(root: ModelPart) : Model(RenderType::entityTranslucentCull) {
                     ),
                     PartPose.offsetAndRotation(sign, -2f, -3f, 0f, 0f, sign * TILT)
                 )
-                val legs = CubeListBuilder.create().texOffs(20, 0)
-                for (z in listOf(-2f, 0f, 2f)) {
-                    legs.addBox(
-                        -0.5f, -0.425f, z - 1f, 1f, 2f, 2f, CubeDeformation(-0.26f, -0.325f, -0.7375f)
+                // Pivot at each hip, with the top 0.35 units embedded in the body.
+                for ((index, z) in LEG_OFFSETS.withIndex()) {
+                    body.addOrReplaceChild(
+                        "${side}_leg_$index",
+                        CubeListBuilder.create().texOffs(20, 0).addBox(
+                            -0.5f, -0.55f, -1f, 1f, 2f, 2f, CubeDeformation(-0.26f, -0.2f, -0.7375f)
+                        ),
+                        PartPose.offsetAndRotation(sign * 1.45f, 2f, z, 0f, 0f, -sign * TILT)
                     )
                 }
-                body.addOrReplaceChild(
-                    "${side}_legs", legs,
-                    PartPose.offsetAndRotation(sign * 1.45f, 2f, 0f, 0f, 0f, -sign * TILT)
-                )
             }
             return LayerDefinition.create(mesh, 32, 16)
         }
